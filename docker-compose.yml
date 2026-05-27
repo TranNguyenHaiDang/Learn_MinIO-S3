@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  minio:
+    image: minio/minio:RELEASE.2023-05-18T00-05-36Z
+    container_name: minio
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${MINIO_API_PORT}:9000" # Port để gọi API MinIO
+      - "${MINIO_WEB_PORT}:9001" # Port cho UI
+    volumes:
+      - minio_data:/minio-data
+    environment:
+      - MINIO_ROOT_USER:${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD:${MINIO_ROOT_PASSWORD}
+    command: server /minio-data/data --address ":9000" --console-address ":9001"
+
+volumes:
+  minio_data:
+    driver: local

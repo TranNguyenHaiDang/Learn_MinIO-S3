@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowS3BucketManagement",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::class02", "arn:aws:s3:::class03"]
+    },
+    {
+      "Sid": "AllowReadObjects",
+      "Effect": "Allow",
+      "Action": ["s3:*"],
+      "Resource": ["arn:aws:s3:::class03/*", "arn:aws:s3:::class02/*"]
+    }
+  ]
+}
+ 
